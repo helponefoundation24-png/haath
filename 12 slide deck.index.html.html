@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anatomical Dorsal Horology — 12-Slide Executive Pitch Deck | Vaibhav Choure Patil</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0C0B0E',
+            charcoal: '#141318',
+            cardbg: '#18161D',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E6C775',
+              dim: '#8F7524',
+              subtle: 'rgba(212, 175, 55, 0.12)'
+            },
+            ivory: {
+              DEFAULT: '#F5F2EB',
+              muted: '#B8B2A6',
+              faint: '#78736A'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #0C0B0E;
+      --gold-primary: #D4AF37;
+      --gold-light: #E6C775;
+      --ivory-text: #F5F2EB;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--ivory-text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Guilloche / Horological Grid Background */
+    .horology-grid {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+        linear-gradient(to right, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0C0B0E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C2933;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Slide Transition */
+    .slide-panel {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.mode-presentation .slide-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    body.mode-presentation .slide-panel.active-slide {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.mode-scroll .slide-panel {
+      display: flex !important;
+      opacity: 1 !important;
+      transform: none !important;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+      padding-bottom: 3rem;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(212, 175, 55, 0.2);
+      height: 4px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #D4AF37;
+      border: 2px solid #0C0B0E;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0.4in;
+      }
+      body {
+        background: #0C0B0E !important;
+        color: #F5F2EB !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header, footer, #toc-modal, #toast-notification, .no-print {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .slide-panel {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always;
+        break-after: page;
+        min-height: 92vh !important;
+        border: 1px solid rgba(212, 175, 55, 0.25) !important;
+        margin-bottom: 0 !important;
+        padding: 1.5rem !important;
+      }
+      .slide-panel:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="mode-presentation horology-grid min-h-screen flex flex-col justify-between selection:bg-gold selection:text-obsidian">
+
+  <!-- TOP NAVIGATION & EXPORT BAR -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold/20 px-4 sm:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Maison Emblem -->
+      <div class="flex items-center gap-3">
+        <button onclick="goToSlide(0)" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-9 h-9 rounded-full border border-gold/60 flex items-center justify-center bg-charcoal group-hover:border-gold transition">
+            <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="2" fill="#D4AF37" />
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 12l4-3" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-serif text-base sm:text-lg tracking-wider text-ivory font-semibold leading-none">
+              ANATOMICAL DORSAL HOROLOGY
+            </div>
+            <div class="text-[10px] sm:text-xs tracking-[0.22em] uppercase text-gold/80 mt-0.5">
+              Executive Pitch Deck • 12 Slides
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Center & Right Actions -->
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <!-- View Mode Toggle -->
+        <button id="view-mode-btn" onclick="toggleViewMode()" class="px-3 py-1.5 rounded-lg border border-gold/30 bg-charcoal/80 hover:border-gold text-xs font-medium text-ivory-muted hover:text-ivory transition flex items-center gap-1.5" title="Switch between Presentation Slides and Full Scroll Overview">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M9 4v16" />
+          </svg>
+          <span id="view-mode-label">Scroll Overview</span>
+        </button>
+
+        <!-- Slide Index / TOC Trigger -->
+        <button onclick="toggleTOC(true)" class="px-3 py-1.5 rounded-lg border border-gold/30 bg-charcoal/80 hover:border-gold text-xs font-medium text-ivory transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>Index (<span id="header-slide-num" class="font-mono text-gold">01</span>/12)</span>
+        </button>
+
+        <!-- Print / Save PDF -->
+        <button onclick="printDeck()" class="px-3 py-1.5 rounded-lg border border-gold/40 bg-charcoal hover:bg-gold/15 text-xs font-medium text-gold-light transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span class="hidden sm:inline">Save PDF</span>
+        </button>
+
+        <!-- Download Interactive HTML -->
+        <button onclick="downloadInteractiveHTML()" class="px-3.5 py-1.5 rounded-lg bg-gold hover:bg-gold-light text-obsidian text-xs font-semibold tracking-wide transition shadow-lg shadow-gold/20 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          <span>Download HTML</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Progress Bar -->
+    <div class="w-full h-[2px] bg-white/5 mt-3 rounded-full overflow-hidden">
+      <div id="top-progress-bar" class="h-full bg-gradient-to-r from-gold-dim via-gold to-gold-light transition-all duration-300" style="width: 8.33%;"></div>
+    </div>
+  </header>
+
+  <!-- MAIN DECK CONTAINER -->
+  <main id="deck-container" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-10 flex flex-col justify-center">
+
+    <!-- =====================================================================
+         SLIDE 01: COVER — CATEGORY CREATION
+    ====================================================================== -->
+    <section class="slide-panel active-slide flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-12 shadow-2xl relative overflow-hidden" data-slide="0" data-title="Cover — Category Creation">
+      <!-- Corner Ornament -->
+      <div class="absolute top-0 right-0 w-72 h-72 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-4">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 01 / 12 — Category Creation</span>
+        <span class="font-mono text-xs text-ivory-muted">Haute Horlogerie &amp; Fine Indian Jewelry</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-6">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/30 bg-gold/10 text-gold-light text-xs tracking-widest uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+            Standalone Luxury Category
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold text-ivory leading-[1.08] tracking-tight">
+            Anatomical Dorsal <span class="text-gold italic font-normal">Horology</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-ivory-muted font-light leading-relaxed max-w-2xl">
+            Merging Fine Indian Jewelry Craftsmanship with Precision Kinetic Horology
+          </p>
+
+          <div class="p-5 rounded-xl border border-gold/20 bg-obsidian/70 space-y-2.5">
+            <div class="text-xs font-mono uppercase tracking-widest text-gold">Strategic Positioning</div>
+            <p class="text-sm sm:text-base text-ivory leading-relaxed">
+              An independent, standalone luxury timepiece house anchored by the inaugural <strong class="text-gold-light font-semibold">Anatomical Haathphool Timepiece</strong> — built to own a new horological silhouette rather than exist as a sub-brand or line extension.
+            </p>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 text-sm">
+            <div>
+              <span class="text-ivory-faint text-xs uppercase tracking-wider block">Founder &amp; Designer</span>
+              <span class="text-ivory font-medium">Vaibhav Choure Patil</span>
+            </div>
+            <a href="https://helponefoundation24.myportfolio.com/work" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gold/40 hover:border-gold bg-gold/10 text-gold-light text-xs font-mono transition">
+              <span>helponefoundation24.myportfolio.com/work</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Architectural Schematic -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div class="w-full max-w-md rounded-2xl border border-gold/30 bg-obsidian/90 p-5 relative group">
+            <div class="flex items-center justify-between text-[11px] font-mono text-ivory-muted mb-2">
+              <span>FIG 1.0 — DORSAL ARCHITECTURE</span>
+              <span class="text-gold">ISO 2768-mH</span>
+            </div>
+
+            <!-- Interactive SVG Silhouette of Haathphool Timepiece -->
+            <svg viewBox="0 0 360 380" class="w-full h-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.18)]">
+              <defs>
+                <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#E6C775" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="180" cy="190" r="155" fill="url(#goldGlow)" />
+
+              <!-- Subtle Hand Contour Guide -->
+              <path d="M115 335 C105 270, 95 210, 108 150 C115 110, 128 65, 138 65 C148 65, 145 120, 148 140 C155 100, 168 42, 180 42 C192 42, 194 105, 196 140 C205 105, 218 55, 228 58 C238 61, 232 118, 230 148 C242 122, 256 90, 265 95 C274 100, 260 155, 252 195 C245 245, 242 290, 235 335" fill="none" stroke="rgba(245,242,235,0.14)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+              <!-- Wrist Bracelet / Cuff -->
+              <rect x="108" y="302" width="144" height="22" rx="11" fill="#18161D" stroke="#D4AF37" stroke-width="1.6" />
+              <line x1="120" y1="313" x2="240" y2="313" stroke="#E6C775" stroke-width="0.8" stroke-dasharray="3 3" />
+
+              <!-- Ultra-Slim Cocktail Watch Case -->
+              <g class="cursor-pointer transition-transform duration-300 hover:scale-105" style="transform-origin: 180px 298px;">
+                <circle cx="180" cy="298" r="32" fill="#0C0B0E" stroke="#E6C775" stroke-width="2" />
+                <circle cx="180" cy="298" r="26" fill="#141318" stroke="#D4AF37" stroke-width="1" stroke-dasharray="2 2" />
+                <!-- Dial Hands -->
+                <line x1="180" y1="298" x2="180" y2="278" stroke="#F5F2EB" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="180" y1="298" x2="195" y2="292" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="180" cy="298" r="2.5" fill="#D4AF37" />
+                <!-- 6 o'clock Bayonet Node -->
+                <rect x="174" y="261" width="12" height="7" rx="2" fill="#D4AF37" />
+              </g>
+
+              <!-- Inverted Cascade Filigree Dorsal Web (Rows 4 -> 3 -> 2 -> 1) -->
+              <!-- Row 4 (4 nodes) -->
+              <g stroke="#D4AF37" stroke-width="1.2" fill="#18161D">
+                <line x1="180" y1="262" x2="132" y2="232" stroke-opacity="0.7" />
+                <line x1="180" y1="262" x2="164" y2="232" stroke-opacity="0.7" />
+                <line x1="180" y1="262" x2="196" y2="232" stroke-opacity="0.7" />
+                <line x1="180" y1="262" x2="228" y2="232" stroke-opacity="0.7" />
+                <polygon points="132,224 140,232 132,240 124,232" />
+                <polygon points="164,224 172,232 164,240 156,232" />
+                <polygon points="196,224 204,232 196,240 188,232" />
+                <polygon points="228,224 236,232 228,240 220,232" />
+              </g>
+
+              <!-- Row 3 (3 nodes) -->
+              <g stroke="#E6C775" stroke-width="1.2" fill="#18161D">
+                <line x1="132" y1="224" x2="148" y2="196" stroke-opacity="0.7" />
+                <line x1="164" y1="224" x2="148" y2="196" stroke-opacity="0.7" />
+                <line x1="164" y1="224" x2="180" y2="196" stroke-opacity="0.7" />
+                <line x1="196" y1="224" x2="180" y2="196" stroke-opacity="0.7" />
+                <line x1="196" y1="224" x2="212" y2="196" stroke-opacity="0.7" />
+                <line x1="228" y1="224" x2="212" y2="196" stroke-opacity="0.7" />
+                <polygon points="148,187 157,196 148,205 139,196" />
+                <polygon points="180,187 189,196 180,205 171,196" />
+                <polygon points="212,187 221,196 212,205 203,196" />
+              </g>
+
+              <!-- Row 2 (2 nodes) -->
+              <g stroke="#D4AF37" stroke-width="1.2" fill="#18161D">
+                <line x1="148" y1="187" x2="164" y2="160" stroke-opacity="0.7" />
+                <line x1="180" y1="187" x2="164" y2="160" stroke-opacity="0.7" />
+                <line x1="180" y1="187" x2="196" y2="160" stroke-opacity="0.7" />
+                <line x1="212" y1="187" x2="196" y2="160" stroke-opacity="0.7" />
+                <polygon points="164,151 173,160 164,169 155,160" />
+                <polygon points="196,151 205,160 196,169 187,160" />
+              </g>
+
+              <!-- Row 1 (1 Apex Node) -->
+              <g stroke="#E6C775" stroke-width="1.3" fill="#18161D">
+                <line x1="164" y1="151" x2="180" y2="126" />
+                <line x1="196" y1="151" x2="180" y2="126" />
+                <polygon points="180,116 190,126 180,136 170,126" fill="#D4AF37" fill-opacity="0.25" />
+              </g>
+
+              <!-- Catenary Chain Link to Marquise Cocktail Ring -->
+              <path d="M180 116 Q 174 102, 180 88" fill="none" stroke="#E6C775" stroke-width="1.6" stroke-dasharray="2 2" />
+
+              <!-- Marquise Emerald & Diamond Cocktail Ring -->
+              <g>
+                <ellipse cx="180" cy="74" rx="14" ry="8" fill="none" stroke="#D4AF37" stroke-width="2" />
+                <polygon points="180,58 188,74 180,90 172,74" fill="#0F5132" stroke="#E6C775" stroke-width="1.5" />
+                <circle cx="180" cy="74" r="2" fill="#F5F2EB" />
+              </g>
+
+              <!-- Technical Callout Labels -->
+              <text x="242" y="77" fill="#E6C775" font-family="JetBrains Mono" font-size="9">18–22 N DETENT</text>
+              <line x1="196" y1="74" x2="238" y2="74" stroke="#E6C775" stroke-width="0.7" />
+
+              <text x="242" y="198" fill="#B8B2A6" font-family="JetBrains Mono" font-size="9">ROWS: 4→3→2→1</text>
+              <line x1="222" y1="196" x2="238" y2="196" stroke="#B8B2A6" stroke-width="0.7" />
+
+              <text x="242" y="298" fill="#E6C775" font-family="JetBrains Mono" font-size="9">MAX Z ≤ 6.20 mm</text>
+              <line x1="214" y1="298" x2="238" y2="298" stroke="#E6C775" stroke-width="0.7" />
+            </svg>
+
+            <div class="text-center text-xs text-ivory-muted mt-1">
+              Articulated Dorsal Web + Ultra-Slim Cocktail Watch + Marquise Ring
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-3">
+        <span>Use Arrow Keys (← / →) or Next button to navigate</span>
+        <span class="font-mono text-gold">ANATOMICAL HAATHPHOOL TIMEPIECE</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 02: THE MARKET WHITE SPACE
+    ====================================================================== -->
+    <section class="slide-panel flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-12 shadow-2xl" data-slide="1" data-title="The Market White Space">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-4">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 02 / 12 — The Market White Space</span>
+        <span class="font-mono text-xs text-ivory-muted">Category Disruption &amp; Opportunity</span>
+      </div>
+
+      <div class="my-auto py-6 space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">
+            Why the Wrist is Saturated — <span class="text-gold italic font-normal">and the Hand is Unclaimed</span>
+          </h2>
+          <p class="text-sm sm:text-base text-ivory-muted mt-2 max-w-3xl">
+            Click any quadrant in the interactive strategic matrix below to explore how Anatomical Dorsal Horology bridges the divide between high-jewelry heritage and mechanical watchmaking.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left 3 Core Pillars -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-xl border border-white/10 bg-obsidian/60 hover:border-gold/40 transition">
+              <div class="text-xs font-mono text-gold uppercase tracking-wider mb-1">01 • The Horology Plateau</div>
+              <p class="text-sm text-ivory-muted leading-relaxed">
+                Global luxury watchmaking remains confined to the circular wrist strap, competing on incremental dial and complication variations.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-white/10 bg-obsidian/60 hover:border-gold/40 transition">
+              <div class="text-xs font-mono text-gold uppercase tracking-wider mb-1">02 • The Static Jewelry Trap</div>
+              <p class="text-sm text-ivory-muted leading-relaxed">
+                Traditional Indian hand ornaments (<em>haathphool</em> and <em>haathkand</em>) carry deep cultural equity and red-carpet presence, yet remain static, non-functional jewelry with zero mechanical engineering.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-gold/40 bg-gold/10">
+              <div class="text-xs font-mono text-gold-light uppercase tracking-wider mb-1">03 • The Opportunity</div>
+              <p class="text-sm text-ivory leading-relaxed">
+                Pioneer <strong>Anatomical Dorsal Horology</strong> — transforming the dorsal plane of a woman's hand into a kinetic horological canvas that commands both high-jewelry and fine-watchmaking prestige.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Interactive 2x2 Quadrant Matrix -->
+          <div class="lg:col-span-7 rounded-2xl border border-gold/25 bg-obsidian/90 p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between text-xs font-mono text-ivory-muted mb-3">
+              <span>INTERACTIVE CATEGORY MATRIX</span>
+              <span class="text-gold">Click Quadrant to Inspect</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <!-- Q1: Top Left -->
+              <button onclick="selectQuadrant(0)" id="quad-0" class="quad-btn text-left p-4 rounded-xl border border-white/15 bg-charcoal/80 hover:border-gold/50 transition">
+                <div class="text-[10px] font-mono text-ivory-faint uppercase">High Craft • Static Form</div>
+                <div class="font-serif text-lg sm:text-xl text-ivory mt-1">Traditional Haathphool</div>
+                <div class="text-xs text-ivory-muted mt-1">Cultural heritage without horological utility.</div>
+              </button>
+
+              <!-- Q2: Top Right (WHITE SPACE) -->
+              <button onclick="selectQuadrant(1)" id="quad-1" class="quad-btn text-left p-4 rounded-xl border-2 border-gold bg-gold/15 shadow-lg shadow-gold/10 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-mono text-gold uppercase font-semibold">Unclaimed White Space</span>
+                  <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+                </div>
+                <div class="font-serif text-lg sm:text-xl text-gold-light font-semibold mt-1">Anatomical Dorsal Horology</div>
+                <div class="text-xs text-ivory mt-1">Kinetic engineering + fine Indian craftsmanship.</div>
+              </button>
+
+              <!-- Q3: Bottom Left -->
+              <button onclick="selectQuadrant(2)" id="quad-2" class="quad-btn text-left p-4 rounded-xl border border-white/15 bg-charcoal/80 hover:border-gold/50 transition">
+                <div class="text-[10px] font-mono text-ivory-faint uppercase">Low Craft • Static Form</div>
+                <div class="font-serif text-lg sm:text-xl text-ivory mt-1">Fashion Hand Chains</div>
+                <div class="text-xs text-ivory-muted mt-1">Mass-market accessories prone to snagging &amp; tension.</div>
+              </button>
+
+              <!-- Q4: Bottom Right -->
+              <button onclick="selectQuadrant(3)" id="quad-3" class="quad-btn text-left p-4 rounded-xl border border-white/15 bg-charcoal/80 hover:border-gold/50 transition">
+                <div class="text-[10px] font-mono text-ivory-faint uppercase">High Precision • Saturated</div>
+                <div class="font-serif text-lg sm:text-xl text-ivory mt-1">Traditional Wrist Horology</div>
+                <div class="text-xs text-ivory-muted mt-1">Crowded circular dial &amp; strap conventions.</div>
+              </button>
+            </div>
+
+            <!-- Dynamic Quadrant Readout -->
+            <div id="quadrant-detail" class="mt-4 p-3.5 rounded-xl border border-gold/25 bg-charcoal text-xs sm:text-sm text-ivory leading-relaxed">
+              <strong class="text-gold">Anatomical Dorsal Horology (Category Ownership):</strong> Captures the unoccupied apex of the luxury matrix by uniting a Swiss/precision ultra-slim cocktail watch with an articulated dorsal hand chassis—creating a proprietary silhouette with zero direct competitors.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-3">
+        <span>Market White Space Analysis</span>
+        <span class="font-mono text-gold">02 / 12</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 03: THE PRODUCT VISION
+    ====================================================================== -->
+    <section class="slide-panel flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-12 shadow-2xl" data-slide="2" data-title="The Product Vision">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-4">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 03 / 12 — The Product Vision</span>
+        <span class="font-mono text-xs text-ivory-muted">Sculptural &amp; Horological Synthesis</span>
+      </div>
+
+      <div class="my-auto py-6 space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">
+            The Anatomical <span class="text-gold italic font-normal">Haathphool Timepiece</span>
+          </h2>
+          <p class="text-sm sm:text-base text-ivory-muted mt-2 max-w-3xl">
+            Select any architectural zone below to inspect how ancestral Indian ornamentation is engineered into a contemporary heirloom timepiece.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive Hotspot Selector Cards -->
+          <div class="lg:col-span-7 space-y-3">
+            <button onclick="selectProductHotspot(0)" id="prod-btn-0" class="prod-btn w-full text-left p-4 rounded-xl border border-gold bg-gold/10 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-serif text-xl text-gold-light font-semibold">1. Sculptural Tri-Part Integration</span>
+                <span class="font-mono text-xs text-gold px-2 py-0.5 rounded bg-obsidian">CHASSIS</span>
+              </div>
+              <p class="text-sm text-ivory-muted mt-1.5">
+                An articulated luxury timepiece uniting an <strong class="text-ivory">ultra-slim cocktail watch</strong>, a <strong class="text-ivory">cascading filigree dorsal web</strong>, and a <strong class="text-ivory">matching emerald-and-marquise cocktail ring</strong>.
+              </p>
+            </button>
+
+            <button onclick="selectProductHotspot(1)" id="prod-btn-1" class="prod-btn w-full text-left p-4 rounded-xl border border-white/10 bg-obsidian/60 hover:border-gold/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-serif text-xl text-ivory font-semibold">2. Ancestral Indian Craft &amp; Heritage</span>
+                <span class="font-mono text-xs text-ivory-muted px-2 py-0.5 rounded bg-charcoal">MÉTIERS D'ART</span>
+              </div>
+              <p class="text-sm text-ivory-muted mt-1.5">
+                Integrates traditional Indian artistry — <strong class="text-ivory">silver/gold filigree latticework, Kundan, Polki, pearls, and pastel enamel</strong> — within a contemporary horological chassis.
+              </p>
+            </button>
+
+            <button onclick="selectProductHotspot(2)" id="prod-btn-2" class="prod-btn w-full text-left p-4 rounded-xl border border-white/10 bg-obsidian/60 hover:border-gold/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-serif text-xl text-ivory font-semibold">3. Generational Heirloom Longevity</span>
+                <span class="font-mono text-xs text-ivory-muted px-2 py-0.5 rounded bg-charcoal">PROVENANCE</span>
+              </div>
+              <p class="text-sm text-ivory-muted mt-1.5">
+                Designed to transition across generational milestones, from <strong class="text-ivory">bridal trousseaus</strong> to <strong class="text-ivory">international red-carpet appearances</strong> and private collector vaults.
+              </p>
+            </button>
+          </div>
+
+          <!-- Right Visual Inspector Panel -->
+          <div class="lg:col-span-5 rounded-2xl border border-gold/30 bg-obsidian/90 p-6 flex flex-col justify-between min-h-[310px]">
+            <div>
+              <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                <span id="prod-inspector-tag" class="font-mono text-xs text-gold uppercase tracking-widest">ARCHITECTURE SPEC • 01</span>
+                <span class="font-mono text-xs text-ivory-faint">HAUTE JOAILLERIE</span>
+              </div>
+              <h3 id="prod-inspector-title" class="font-serif text-2xl text-ivory font-semibold mb-3">
+                Tri-Part Anatomical Harmony
+              </h3>
+              <p id="prod-inspector-desc" class="text-sm text-ivory-muted leading-relaxed mb-5">
+                Unlike conventional jewelry watches where gems are merely pavé-set onto a rigid bracelet, the Anatomical Haathphool distributes visual weight across three balanced anatomical anchors: the distal wrist crease, the dorsal metacarpal plane, and the central finger phalanx.
+              </p>
+            </div>
+
+            <div id="prod-inspector-specs" class="grid grid-cols-2 gap-3 pt-3 border-t border-white/10 text-xs font-mono">
+              <div class="p-2.5 rounded-lg bg-charcoal border border-white/5">
+                <span class="text-ivory-faint block text-[10px]">PRIMARY MOTIF</span>
+                <span class="text-gold-light">Emerald &amp; Marquise</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-charcoal border border-white/5">
+                <span class="text-ivory-faint block text-[10px]">DORSAL WEAVE</span>
+                <span class="text-gold-light">Filigree Lattice</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-3">
+        <span>Sculptural Product Vision</span>
+        <span class="font-mono text-gold">03 / 12</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 04: BIOMECHANICAL & ERGONOMIC ENGINEERING (INTERACTIVE LAB)
+    ====================================================================== -->
+    <section class="slide-panel flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-10 shadow-2xl" data-slide="3" data-title="Biomechanical & Ergonomic Engineering">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-3">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 04 / 12 — Biomechanical &amp; Ergonomic Engineering</span>
+        <span class="font-mono text-xs text-ivory-muted">Solving the Physics of the Dorsal Hand</span>
+      </div>
+
+      <div class="my-auto py-4 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-ivory">
+              Solving the Physics of the <span class="text-gold italic font-normal">Dorsal Hand</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-ivory-muted mt-1 max-w-3xl">
+              Traditional hand chains fail as precision watch mounts because they pull, snag, or roll during natural hand movement. Test the live biomechanical controls below.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Kinematic & Dual-Mode Lab -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-obsidian/90 border border-gold/30 rounded-2xl p-4 sm:p-5">
+          <!-- Controls Column -->
+          <div class="lg:col-span-5 space-y-4 border-b lg:border-b-0 lg:border-r border-white/10 pb-4 lg:pb-0 lg:pr-5">
+            <!-- Control 1: Hand Flexion Slider -->
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1.5">
+                <span class="text-ivory">1. HAND FLEXION (FIST CLOSURE)</span>
+                <span id="flexion-val" class="text-gold font-semibold">0° (Flat Rest)</span>
+              </div>
+              <input type="range" id="flexion-slider" min="0" max="90" value="0" oninput="updateBiomechanics()" class="w-full" />
+              <div class="flex justify-between text-[10px] font-mono text-ivory-faint mt-1">
+                <span>0° Open Dorsal</span>
+                <span>45° Arch</span>
+                <span>90° Full Fist</span>
+              </div>
+            </div>
+
+            <!-- Control 2: Shear Load Detent Tester -->
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1.5">
+                <span class="text-ivory">2. RING SNAG SHEAR LOAD</span>
+                <span id="shear-val" class="text-emerald-400 font-semibold">4 N (Locked)</span>
+              </div>
+              <input type="range" id="shear-slider" min="0" max="25" value="4" oninput="updateBiomechanics()" class="w-full" />
+              <div class="flex justify-between text-[10px] font-mono text-ivory-faint mt-1">
+                <span>0 N</span>
+                <span class="text-gold">18–22 N Detent Threshold</span>
+                <span>25 N</span>
+              </div>
+            </div>
+
+            <!-- Control 3: Dual-Mode Bayonet Toggle -->
+            <div class="pt-1">
+              <div class="text-xs font-mono text-ivory mb-2">3. 6 O'CLOCK BAYONET QUICK-RELEASE</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="mode-harness-btn" onclick="setWatchMode('harness')" class="px-3 py-2 rounded-lg text-xs font-mono font-semibold bg-gold text-obsidian transition">
+                  Full Dorsal Harness
+                </button>
+                <button id="mode-cocktail-btn" onclick="setWatchMode('cocktail')" class="px-3 py-2 rounded-lg text-xs font-mono font-medium border border-gold/40 text-ivory hover:border-gold transition">
+                  Standalone Watch
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Kinematic Telemetry & SVG Visualizer -->
+          <div class="lg:col-span-7 flex flex-col sm:flex-row items-center gap-4">
+            <!-- Dynamic SVG -->
+            <div class="w-full sm:w-1/2 bg-charcoal/90 rounded-xl border border-white/10 p-3 flex items-center justify-center">
+              <svg id="biomech-svg" viewBox="0 0 260 150" class="w-full h-36">
+                <!-- Wrist Base -->
+                <rect x="14" y="55" width="44" height="40" rx="8" fill="#18161D" stroke="#D4AF37" stroke-width="1.5" />
+                <text x="36" y="78" text-anchor="middle" fill="#E6C775" font-family="JetBrains Mono" font-size="8">≤6.2mm</text>
+
+                <!-- 6 o'clock Bayonet Coupler -->
+                <circle id="svg-bayonet" cx="63" cy="75" r="5" fill="#D4AF37" />
+
+                <!-- Catenary Dorsal Cascade Chain -->
+                <path id="svg-catenary-path" d="M 68 75 Q 125 92, 182 75" fill="none" stroke="#E6C775" stroke-width="2" stroke-dasharray="4 2" />
+
+                <!-- Cascade Nodes (4 -> 3 -> 2 -> 1) -->
+                <circle id="node-r4" cx="92" cy="81" r="4" fill="#D4AF37" />
+                <circle id="node-r3" cx="118" cy="84" r="3.5" fill="#D4AF37" />
+                <circle id="node-r2" cx="144" cy="83" r="3" fill="#D4AF37" />
+                <circle id="node-r1" cx="168" cy="79" r="2.5" fill="#D4AF37" />
+
+                <!-- Safety Detent Joint -->
+                <circle id="svg-detent-joint" cx="188" cy="75" r="4.5" fill="#10B981" />
+
+                <!-- Marquise Ring -->
+                <g id="svg-ring-group" transform="translate(0,0)">
+                  <ellipse cx="215" cy="75" rx="18" ry="11" fill="#0F5132" stroke="#E6C775" stroke-width="1.5" />
+                  <text x="215" y="78" text-anchor="middle" fill="#F5F2EB" font-family="JetBrains Mono" font-size="7">RING</text>
+                </g>
+
+                <!-- Status Banner inside SVG -->
+                <text id="svg-status-label" x="130" y="22" text-anchor="middle" fill="#E6C775" font-family="JetBrains Mono" font-size="9">
+                  CATENARY SLACK: 8.0 mm • TENSION: 0.0 N
+                </text>
+                <text id="svg-sub-label" x="130" y="136" text-anchor="middle" fill="#B8B2A6" font-family="JetBrains Mono" font-size="8">
+                  INVERTED CASCADE (4→3→2→1) ACTIVE
+                </text>
+              </svg>
+            </div>
+
+            <!-- Live Readout Metrics -->
+            <div class="w-full sm:w-1/2 space-y-2.5 text-xs">
+              <div class="p-2.5 rounded-lg bg-charcoal border border-white/10">
+                <span class="text-[10px] font-mono text-ivory-faint block">CATENARY SLACK RESERVE</span>
+                <span id="metric-slack" class="font-mono text-sm text-gold-light font-semibold">8.0 mm Available (Zero Tendon Pull)</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-charcoal border border-white/10">
+                <span class="text-[10px] font-mono text-ivory-faint block">18–22 N SAFETY DETENT STATUS</span>
+                <span id="metric-detent" class="font-mono text-sm text-emerald-400 font-semibold">Engaged — Normal Wear (&lt; 18 N)</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-charcoal border border-white/10">
+                <span class="text-[10px] font-mono text-ivory-faint block">CONFIGURATION MODE</span>
+                <span id="metric-mode" class="font-mono text-sm text-ivory font-semibold">Full Bridal / Gala Dorsal Harness</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Structured 4-Row Engineering Specification Table -->
+        <div class="overflow-x-auto rounded-xl border border-gold/25 bg-obsidian/80">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-gold/25 bg-gold/10 text-gold-light font-mono text-[11px] uppercase">
+                <th class="py-2.5 px-4">Engineering Domain</th>
+                <th class="py-2.5 px-4">Technical Specification &amp; Wearability Solution</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              <tr>
+                <td class="py-2.5 px-4 font-semibold text-ivory whitespace-nowrap">Ultra-Slim Chassis</td>
+                <td class="py-2.5 px-4 text-ivory-muted">Low-profile cocktail case (<span class="font-mono text-gold-light">Max Z ≤ 6.20 mm</span>) with calibrated center-of-gravity geometry to eliminate ulnar drift (dial roll) across the wrist.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold text-ivory whitespace-nowrap">Kinematic Extension</td>
+                <td class="py-2.5 px-4 text-ivory-muted">Engineered <span class="font-mono text-gold-light">6–8 mm</span> catenary slack and multi-axis clevis articulation in an inverted cascade (<span class="font-mono text-gold-light">Rows: 4 → 3 → 2 → 1</span>), permitting full fist closure with zero tendon tension.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold text-ivory whitespace-nowrap">18–22 N Safety Detent</td>
+                <td class="py-2.5 px-4 text-ivory-muted">Twin micro-ball detents integrated into the marquise cocktail ring shank, calibrated to release cleanly under <span class="font-mono text-gold-light">18–22 N</span> shear load to prevent snagging or finger trauma.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold text-ivory whitespace-nowrap">Dual-Mode Modularity</td>
+                <td class="py-2.5 px-4 text-ivory-muted">Concealed <span class="font-mono text-gold-light">6 o'clock bayonet quick-release</span> lockup converts the full dorsal hand harness into a standalone halo-bezel evening cocktail watch in seconds.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-2">
+        <span>Interactive Biomechanical &amp; Kinematic Simulation</span>
+        <span class="font-mono text-gold">04 / 12</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 05: PROPRIETARY 3D CAD & PROTOTYPING VALIDATION
+    ====================================================================== -->
+    <section class="slide-panel flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-12 shadow-2xl" data-slide="4" data-title="Proprietary 3D CAD & Prototyping Validation">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-4">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 05 / 12 — Proprietary 3D CAD &amp; Prototyping</span>
+        <span class="font-mono text-xs text-ivory-muted">Engineering Readiness &amp; Validation</span>
+      </div>
+
+      <div class="my-auto py-6 space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">
+            De-Risked Engineering Ready for <span class="text-gold italic font-normal">Master Tooling</span>
+          </h2>
+          <p class="text-sm sm:text-base text-ivory-muted mt-2 max-w-3xl">
+            Complete parametric assemblies and physical kinematic prototypes have validated articulation tolerances prior to precious-metal die fabrication.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Card 1 -->
+          <div class="rounded-2xl border border-gold/25 bg-obsidian/85 p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded bg-gold/15 text-gold font-mono text-xs font-semibold">ISO 2768-mH</span>
+                <span class="font-mono text-xs text-ivory-faint">CAD ASSEMBLY</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ivory font-semibold mb-2">Parametric CAD Assemblies</h3>
+              <p class="text-sm text-ivory-muted leading-relaxed">
+                Complete solid assemblies built to <strong class="text-ivory">ISO 2768-mH</strong> general tolerances, validating link clearances, clevis articulation angles, and capsule lockup geometry.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 font-mono text-xs text-gold-light">
+              ✓ Zero interference across 90° flexion envelope
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-2xl border border-gold/25 bg-obsidian/85 p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded bg-gold/15 text-gold font-mono text-xs font-semibold">2 cm × 2 cm</span>
+                <span class="font-mono text-xs text-ivory-faint">MODULAR GRID</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ivory font-semibold mb-2">Articulated Lattice Geometry</h3>
+              <p class="text-sm text-ivory-muted leading-relaxed">
+                <strong class="text-ivory">2 cm × 2 cm filigree lattice modules</strong> linked via precision-calibrated jump rings to follow the compound curvature of the dorsal metacarpals.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 font-mono text-xs text-gold-light">
+              ✓ Conforms seamlessly to varied hand anatomies
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="rounded-2xl border border-gold/25 bg-obsidian/85 p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded bg-gold/15 text-gold font-mono text-xs font-semibold">RESIN &amp; FDM</span>
+                <span class="font-mono text-xs text-ivory-faint">KINEMATIC TEST</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ivory font-semibold mb-2">Physical Prototypes</h3>
+              <p class="text-sm text-ivory-muted leading-relaxed">
+                Validated through high-resolution <strong class="text-ivory">resin and FDM kinematic prototypes</strong> confirming natural drape, flexion comfort, and zero pinch points.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 font-mono text-xs text-gold-light">
+              ✓ Ergonomics verified on live hand trials
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Tolerance & Prototype Comparison Bar -->
+        <div class="rounded-xl border border-white/10 bg-obsidian/70 p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center font-mono text-gold font-bold text-sm">
+              CAD
+            </div>
+            <div>
+              <div class="text-xs font-mono text-gold uppercase">Validation Milestone Status</div>
+              <div class="text-sm text-ivory">100% Parametric Solid Modeling &amp; Ergonomic Bench Testing Complete → Ready for Master CNC/Casting Dies</div>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono text-xs">
+            TOOLING READY
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-3">
+        <span>ISO 2768-mH CAD &amp; Physical Prototyping</span>
+        <span class="font-mono text-gold">05 / 12</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 06: REGULATORY & ASSAYING READINESS
+    ====================================================================== -->
+    <section class="slide-panel flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-12 shadow-2xl" data-slide="5" data-title="Regulatory & Assaying Readiness">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-4">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 06 / 12 — Regulatory &amp; Assaying Readiness</span>
+        <span class="font-mono text-xs text-ivory-muted">BIS-HUID Hallmarking &amp; Movement Serviceability</span>
+      </div>
+
+      <div class="my-auto py-6 space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">
+            Hallmarking &amp; <span class="text-gold italic font-normal">Precious Metal Compliance</span>
+          </h2>
+          <p class="text-sm sm:text-base text-ivory-muted mt-2 max-w-3xl">
+            Engineered modularity solves the classic regulatory bottleneck of jewelry-watches: separating bullion assaying from delicate horological calibers.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left Two Pillars -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="p-5 rounded-2xl border border-gold/30 bg-obsidian/80">
+              <div class="flex items-center gap-2 text-gold font-mono text-xs uppercase mb-2">
+                <span>01 • BIS-HUID Compliance</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ivory font-semibold mb-2">Streamlined Assaying Architecture</h3>
+              <p class="text-sm text-ivory-muted leading-relaxed">
+                Modular construction separates precious metal filigree and ring components from the watch movement module, streamlining <strong class="text-gold-light">BIS-HUID</strong> hallmarking across <strong class="text-ivory">18k/22k gold</strong> and <strong class="text-ivory">925 sterling silver</strong> variants.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-gold/30 bg-obsidian/80">
+              <div class="flex items-center gap-2 text-gold font-mono text-xs uppercase mb-2">
+                <span>02 • Non-Destructive Serviceability</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ivory font-semibold mb-2">Zero Thermal or Ultrasonic Gem Risk</h3>
+              <p class="text-sm text-ivory-muted leading-relaxed">
+                Non-destructive bayonet decoupling allows routine horological movement servicing without exposing delicate <strong class="text-ivory">Kundan, Polki, or enamel settings</strong> to ultrasonic baths or thermal stress.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Interactive Decoupling Visualizer -->
+          <div class="lg:col-span-6 rounded-2xl border border-gold/30 bg-obsidian/90 p-6 flex flex-col justify-between space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-gold uppercase">Interactive Modular Assembly</span>
+              <button id="decouple-toggle-btn" onclick="toggleDecouple()" class="px-3.5 py-1.5 rounded-lg bg-gold text-obsidian font-mono text-xs font-semibold hover:bg-gold-light transition">
+                Decouple Modules
+              </button>
+            </div>
+
+            <div class="py-6 flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-500" id="decouple-stage">
+              <!-- Module A: Precious Metal Jewelry -->
+              <div id="module-jewelry" class="w-full sm:w-5/12 p-4 rounded-xl border border-gold/50 bg-charcoal text-center transition-transform duration-500">
+                <div class="text-[10px] font-mono text-gold uppercase">Module A • Bullion</div>
+                <div class="font-serif text-lg text-ivory font-semibold mt-1">Filigree &amp; Ring Chassis</div>
+                <div class="text-xs text-ivory-muted mt-1">18k/22k Gold or 925 Silver</div>
+                <div class="mt-2 inline-block px-2 py-0.5 rounded bg-gold/15 text-gold-light font-mono text-[10px]">
+                  BIS-HUID Hallmarked
+                </div>
+              </div>
+
+              <!-- Bayonet Bridge -->
+              <div id="module-bridge" class="flex flex-col items-center justify-center text-gold font-mono text-xs transition-opacity duration-300">
+                <span class="px-2 py-1 rounded border border-gold/40 bg-gold/10">BAYONET</span>
+                <span id="bridge-status" class="text-[10px] text-emerald-400 mt-1">LOCKED</span>
+              </div>
+
+              <!-- Module B: Watch Movement Capsule -->
+              <div id="module-movement" class="w-full sm:w-5/12 p-4 rounded-xl border border-sky-400/40 bg-charcoal text-center transition-transform duration-500">
+                <div class="text-[10px] font-mono text-sky-300 uppercase">Module B • Horology</div>
+                <div class="font-serif text-lg text-ivory font-semibold mt-1">Watch Caliber Capsule</div>
+                <div class="text-xs text-ivory-muted mt-1">Swiss Quartz / Mechanical</div>
+                <div class="mt-2 inline-block px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 font-mono text-[10px]">
+                  Isolated Servicing
+                </div>
+              </div>
+            </div>
+
+            <div id="decouple-caption" class="p-3 rounded-lg bg-charcoal border border-white/10 text-xs text-ivory-muted text-center">
+              Click <strong class="text-gold">"Decouple Modules"</strong> to simulate separating the precious-metal filigree assembly for BIS-HUID assaying or watchmaker movement servicing.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-3">
+        <span>BIS-HUID Regulatory &amp; Servicing Architecture</span>
+        <span class="font-mono text-gold">06 / 12</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 07: PRIMARY CONSUMER VALIDATION
+    ====================================================================== -->
+    <section class="slide-panel flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-12 shadow-2xl" data-slide="6" data-title="Primary Consumer Validation">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-4">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 07 / 12 — Primary Consumer Validation</span>
+        <span class="font-mono text-xs text-ivory-muted">Demand, Pricing Power &amp; Dual-Wear Appeal</span>
+      </div>
+
+      <div class="my-auto py-6 space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">
+            Demand, Pricing Power &amp; <span class="text-gold italic font-normal">Dual-Wear Appeal</span>
+          </h2>
+          <p class="text-sm sm:text-base text-ivory-muted mt-2 max-w-3xl">
+            Primary validation with luxury buyers and stylists reveals why dual-mode versatility unlocks luxury timepiece pricing power over single-occasion bridal jewelry.
+          </p>
+        </div>
+
+        <!-- Highlight Insight Banner -->
+        <div class="p-5 sm:p-6 rounded-2xl border border-gold/40 bg-gradient-to-r from-gold/15 via-charcoal to-obsidian">
+          <div class="text-xs font-mono text-gold uppercase tracking-widest mb-1">Core Consumer Insight</div>
+          <p class="font-serif text-xl sm:text-2xl text-ivory leading-snug">
+            “Consumers view the <span class="text-gold-light italic">dual-mode conversion</span> (bridal/gala hand harness → everyday/evening cocktail watch) as the primary value driver, justifying luxury-tier pricing over single-occasion high jewelry.”
+          </p>
+        </div>
+
+        <!-- 3 Target Buyer Personas (Interactive Tabs) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-xl border border-white/15 bg-obsidian/80 hover:border-gold/50 transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-gold">SEGMENT 01</span>
+              <span class="text-xs text-ivory-faint">HIGH AOV</span>
+            </div>
+            <h3 class="font-serif text-2xl text-ivory font-semibold">HNW Bridal Buyers</h3>
+            <p class="text-sm text-ivory-muted leading-relaxed">
+              Seek heirloom trousseau centerpieces that honor Indian ceremonial heritage while remaining wearable long after the wedding festivities conclude.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl border border-white/15 bg-obsidian/80 hover:border-gold/50 transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-gold">SEGMENT 02</span>
+              <span class="text-xs text-ivory-faint">LIMITED EDITIONS</span>
+            </div>
+            <h3 class="font-serif text-2xl text-ivory font-semibold">Luxury Watch Collectors</h3>
+            <p class="text-sm text-ivory-muted leading-relaxed">
+              Attracted to numbered inaugural editions, novel anatomical kinematics, and independent horological engineering outside conventional round cases.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl border border-white/15 bg-obsidian/80 hover:border-gold/50 transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-gold">SEGMENT 03</span>
+              <span class="text-xs text-ivory-faint">EDITORIAL HALO</span>
+            </div>
+            <h3 class="font-serif text-2xl text-ivory font-semibold">Stylists &amp; Red-Carpet Patrons</h3>
+            <p class="text-sm text-ivory-muted leading-relaxed">
+              Demand sculptural, camera-commanding silhouettes that create instant editorial differentiation at international galas and couture weeks.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-3">
+        <span>Consumer Validation &amp; Dual-Wear Value Driver</span>
+        <span class="font-mono text-gold">07 / 12</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 08: COMPETITIVE MOAT & STRATEGIC POSITIONING
+    ====================================================================== -->
+    <section class="slide-panel flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-12 shadow-2xl" data-slide="7" data-title="Competitive Moat & Strategic Positioning">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-4">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 08 / 12 — Competitive Moat &amp; IP</span>
+        <span class="font-mono text-xs text-ivory-muted">Category Ownership Over Brand Alignment</span>
+      </div>
+
+      <div class="my-auto py-6 space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">
+            Category Ownership Over <span class="text-gold italic font-normal">Brand Alignment</span>
+          </h2>
+          <p class="text-sm sm:text-base text-ivory-muted mt-2 max-w-3xl">
+            Built as an independent horological house with defensible mechanical and ornamental intellectual property.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Standalone Architecture -->
+          <div class="lg:col-span-5 rounded-2xl border border-gold/35 bg-obsidian/90 p-6 flex flex-col justify-between">
+            <div>
+              <span class="px-2.5 py-1 rounded bg-gold/15 text-gold font-mono text-xs uppercase">Brand Architecture</span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ivory font-semibold mt-4 mb-3">
+                Standalone Category Architecture
+              </h3>
+              <p class="text-sm text-ivory-muted leading-relaxed">
+                Positioned to stand on its own architectural and horological merit rather than diluting identity inside legacy fashion labels. By establishing <strong class="text-ivory">Anatomical Dorsal Horology</strong> as an autonomous house, the brand captures full category equity and collector prestige.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs font-mono text-gold-light">
+              INDEPENDENT MAISON • CATEGORY CREATOR
+            </div>
+          </div>
+
+          <!-- 3 Defensible IP Pillars -->
+          <div class="lg:col-span-7 rounded-2xl border border-white/15 bg-obsidian/70 p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <span class="font-mono text-xs text-gold uppercase tracking-wider">Defensible Intellectual Property Portfolio</span>
+              <span class="font-mono text-xs text-ivory-faint">DESIGN &amp; UTILITY</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl bg-charcoal border border-gold/20 flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  IP-1
+                </div>
+                <div>
+                  <h4 class="font-serif text-lg text-ivory font-semibold">Dorsal Clevis Cascade Geometry</h4>
+                  <p class="text-xs sm:text-sm text-ivory-muted mt-0.5">
+                    Design registration of the inverted 4 → 3 → 2 → 1 articulated dorsal clevis cascade engineered for metacarpal flexion without tendon pull.
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-charcoal border border-gold/20 flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  IP-2
+                </div>
+                <div>
+                  <h4 class="font-serif text-lg text-ivory font-semibold">Concealed 6 O'Clock Bayonet Watch Capsule</h4>
+                  <p class="text-xs sm:text-sm text-ivory-muted mt-0.5">
+                    Proprietary quick-release lockup enabling seamless tool-free conversion between full dorsal haathphool harness and standalone cocktail timepiece.
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-charcoal border border-gold/20 flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  IP-3
+                </div>
+                <div>
+                  <h4 class="font-serif text-lg text-ivory font-semibold">18–22 N Breakaway Ring Detent Mechanism</h4>
+                  <p class="text-xs sm:text-sm text-ivory-muted mt-0.5">
+                    Calibrated twin micro-ball detent safety release integrated into the cocktail ring shank to prevent snagging trauma.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-3">
+        <span>Defensible IP &amp; Standalone Category Positioning</span>
+        <span class="font-mono text-gold">08 / 12</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 09: UNIT ECONOMICS & LUXURY MARGIN PROFILE
+    ====================================================================== -->
+    <section class="slide-panel flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-12 shadow-2xl" data-slide="8" data-title="Unit Economics & Luxury Margin Profile">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-4">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 09 / 12 — Unit Economics &amp; Margin Profile</span>
+        <span class="font-mono text-xs text-ivory-muted">Capital-Efficient, High-Margin Model</span>
+      </div>
+
+      <div class="my-auto py-6 space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">
+              Capital-Efficient, <span class="text-gold italic font-normal">High-Margin Model</span>
+            </h2>
+            <p class="text-sm sm:text-base text-ivory-muted mt-1">
+              Made-to-order numbered editions deliver <strong class="text-gold-light">65%–75% target gross margins</strong> with minimal working capital lockup.
+            </p>
+          </div>
+          <div class="px-4 py-2 rounded-xl border border-gold/40 bg-gold/10 text-right">
+            <span class="text-[10px] font-mono text-gold uppercase block">Target Gross Margin</span>
+            <span class="font-mono text-xl sm:text-2xl text-ivory font-bold">65% – 75%</span>
+          </div>
+        </div>
+
+        <!-- Interactive Edition Tier Switcher -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Two Tier Cards -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Atelier Edition -->
+            <div onclick="selectEditionTier('atelier')" id="tier-card-atelier" class="cursor-pointer rounded-2xl border-2 border-gold bg-obsidian/90 p-5 flex flex-col justify-between transition">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-xs text-gold uppercase font-semibold">Tier 01</span>
+                  <span class="px-2 py-0.5 rounded bg-gold/15 text-gold-light font-mono text-[10px]">ACCESSIBLE LUXURY</span>
+                </div>
+                <h3 class="font-serif text-2xl text-ivory font-semibold">Atelier Edition</h3>
+                <p class="text-xs text-ivory-muted mt-2 leading-relaxed">
+                  <strong>925 Silver Filigree</strong> with hand-applied pastel enamel and natural freshwater pearls.
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-white/10 space-y-1 text-xs font-mono">
+                <div class="flex justify-between">
+                  <span class="text-ivory-faint">Target Gross Margin:</span>
+                  <span class="text-gold-light font-semibold">~68% – 72%</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-ivory-faint">Production Model:</span>
+                  <span class="text-ivory">Numbered Drop</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Haute Joaillerie Edition -->
+            <div onclick="selectEditionTier('haute')" id="tier-card-haute" class="cursor-pointer rounded-2xl border border-white/15 bg-obsidian/70 hover:border-gold/50 p-5 flex flex-col justify-between transition">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-xs text-gold uppercase font-semibold">Tier 02</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[10px]">COLLECTOR APEX</span>
+                </div>
+                <h3 class="font-serif text-2xl text-ivory font-semibold">Haute Joaillerie Edition</h3>
+                <p class="text-xs text-ivory-muted mt-2 leading-relaxed">
+                  <strong>18k Gold</strong> with uncut Polki diamonds, Zambian emeralds, and Swiss quartz/mechanical caliber.
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-white/10 space-y-1 text-xs font-mono">
+                <div class="flex justify-between">
+                  <span class="text-ivory-faint">Target Gross Margin:</span>
+                  <span class="text-gold-light font-semibold">~70% – 75%</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-ivory-faint">Production Model:</span>
+                  <span class="text-ivory">Bespoke / Numbered</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Margin & Working Capital Breakdown -->
+          <div class="lg:col-span-5 rounded-2xl border border-gold/25 bg-obsidian/90 p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="text-xs font-mono text-gold uppercase mb-2" id="tier-detail-header">ATELIER EDITION ECONOMICS</div>
+              <p class="text-xs sm:text-sm text-ivory-muted leading-relaxed" id="tier-detail-desc">
+                Designed as the accessible luxury entry into Anatomical Dorsal Horology, driving collector acquisition and trunk-show velocity with rapid artisan turnaround.
+              </p>
+            </div>
+
+            <!-- Visual Margin Bar -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-mono">
+                <span class="text-ivory">Gross Margin Capture</span>
+                <span id="tier-margin-pct" class="text-gold font-bold">70%</span>
+              </div>
+              <div class="w-full h-4 rounded-full bg-charcoal border border-white/10 overflow-hidden flex">
+                <div id="tier-margin-bar" class="h-full bg-gradient-to-r from-gold-dim to-gold transition-all duration-500" style="width: 70%;"></div>
+              </div>
+              <div class="flex justify-between text-[10px] font-mono text-ivory-faint">
+                <span>Gross Profit (65–75%)</span>
+                <span>COGS: Bullion, Gems, Caliber &amp; Craft (25–35%)</span>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-charcoal border border-white/10 text-xs text-ivory-muted">
+              <strong class="text-ivory">Low Inventory Risk:</strong> Made-to-order and numbered-drop production minimizes working capital lockup in bullion and gemstones.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-3">
+        <span>Unit Economics &amp; Tiered Luxury Margins</span>
+        <span class="font-mono text-gold">09 / 12</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 10: GO-TO-MARKET & RETAIL STRATEGY
+    ====================================================================== -->
+    <section class="slide-panel flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-12 shadow-2xl" data-slide="9" data-title="Go-To-Market & Retail Strategy">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-4">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 10 / 12 — Go-To-Market &amp; Retail Strategy</span>
+        <span class="font-mono text-xs text-ivory-muted">Phased Luxury Rollout</span>
+      </div>
+
+      <div class="my-auto py-6 space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">
+            Phased <span class="text-gold italic font-normal">Luxury Rollout</span>
+          </h2>
+          <p class="text-sm sm:text-base text-ivory-muted mt-2 max-w-3xl">
+            A disciplined three-stage expansion from intimate Indian high-jewelry salons to premier global horological capitals.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Phase 1 -->
+          <div class="rounded-2xl border border-gold/40 bg-obsidian/90 p-6 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded bg-gold text-obsidian font-mono text-xs font-bold">PHASE 01</span>
+                <span class="font-mono text-xs text-gold">DOMESTIC LAUNCH</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ivory font-semibold mb-2">Private Salons &amp; Trunk Shows</h3>
+              <p class="text-sm text-ivory-muted leading-relaxed">
+                Invite-only previews for bridal stylists, private wealth clients, and luxury curators in <strong class="text-ivory">Mumbai, New Delhi, and Hyderabad</strong>.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 flex flex-wrap gap-1.5 font-mono text-[11px] text-gold-light">
+              <span class="px-2 py-0.5 rounded bg-charcoal">Mumbai</span>
+              <span class="px-2 py-0.5 rounded bg-charcoal">New Delhi</span>
+              <span class="px-2 py-0.5 rounded bg-charcoal">Hyderabad</span>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="rounded-2xl border border-gold/25 bg-obsidian/80 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded bg-gold/20 text-gold font-mono text-xs font-bold">PHASE 02</span>
+                <span class="font-mono text-xs text-ivory-muted">MAISON ALLIANCES</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ivory font-semibold mb-2">Flagship Maison Partnerships</h3>
+              <p class="text-sm text-ivory-muted leading-relaxed">
+                Selective placement with premier luxury watch and high-jewelry houses seeking a <strong class="text-ivory">category-defining hero piece</strong> via zero-liability showcase pilots.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 font-mono text-[11px] text-ivory-muted">
+              Curated Flagship Retail Showcases
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="rounded-2xl border border-gold/25 bg-obsidian/80 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded bg-gold/20 text-gold font-mono text-xs font-bold">PHASE 03</span>
+                <span class="font-mono text-xs text-ivory-muted">GLOBAL EXPANSION</span>
+              </div>
+              <h3 class="font-serif text-2xl text-ivory font-semibold mb-2">Global Luxury Capitals</h3>
+              <p class="text-sm text-ivory-muted leading-relaxed">
+                Expansion into <strong class="text-ivory">Dubai, London, and Geneva</strong> collector circuits, positioning Indian horological artistry on the international stage.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 flex flex-wrap gap-1.5 font-mono text-[11px] text-gold-light">
+              <span class="px-2 py-0.5 rounded bg-charcoal">Dubai</span>
+              <span class="px-2 py-0.5 rounded bg-charcoal">London</span>
+              <span class="px-2 py-0.5 rounded bg-charcoal">Geneva</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-3">
+        <span>Phased Luxury Go-To-Market Roadmap</span>
+        <span class="font-mono text-gold">10 / 12</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 11: 90-DAY ZERO-LIABILITY CONSIGNMENT PILOT
+    ====================================================================== -->
+    <section class="slide-panel flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-12 shadow-2xl" data-slide="10" data-title="90-Day Zero-Liability Consignment Pilot">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-4">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 11 / 12 — Commercial Partnership Structure</span>
+        <span class="font-mono text-xs text-ivory-muted">90-Day Zero-Liability Consignment Pilot</span>
+      </div>
+
+      <div class="my-auto py-6 space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">
+            90-Day <span class="text-gold italic font-normal">Zero-Liability Consignment Pilot</span>
+          </h2>
+          <p class="text-sm sm:text-base text-ivory-muted mt-2 max-w-3xl">
+            A friction-free commercial structure enabling flagship retail partners to debut a world-first horological silhouette with zero upfront inventory capex.
+          </p>
+        </div>
+
+        <!-- 3 Core Value Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl border border-gold/30 bg-obsidian/85">
+            <div class="text-xs font-mono text-gold uppercase mb-1">01 • Structure</div>
+            <h3 class="font-serif text-xl text-ivory font-semibold mb-2">Consignment Showcase</h3>
+            <p class="text-sm text-ivory-muted leading-relaxed">
+              A structured 90-day showcase pilot placing numbered showcase pieces in flagship luxury retail environments on a <strong class="text-ivory">zero-liability consignment basis</strong>.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-gold/30 bg-obsidian/85">
+            <div class="text-xs font-mono text-gold uppercase mb-1">02 • Partner Upside</div>
+            <h3 class="font-serif text-xl text-ivory font-semibold mb-2">PR Halo &amp; Zero Capex</h3>
+            <p class="text-sm text-ivory-muted leading-relaxed">
+              Immediate footfall differentiation and press halo from unveiling a <strong class="text-ivory">world-first horological silhouette</strong> with zero upfront inventory expenditure.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-gold/30 bg-obsidian/85">
+            <div class="text-xs font-mono text-gold uppercase mb-1">03 • Success Metrics</div>
+            <h3 class="font-serif text-xl text-ivory font-semibold mb-2">Measurable KPIs</h3>
+            <p class="text-sm text-ivory-muted leading-relaxed">
+              Tracked via <strong class="text-ivory">private client appointments booked</strong>, bespoke commission conversions, and sell-through velocity across bridal and gala windows.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive 30-60-90 Day Milestone Selector -->
+        <div class="rounded-2xl border border-white/15 bg-obsidian/90 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <span class="font-mono text-xs text-gold uppercase">Interactive 90-Day Pilot Execution Timeline</span>
+            <div class="flex gap-2">
+              <button onclick="selectPilotDay(30)" id="pilot-btn-30" class="px-3 py-1 rounded-lg bg-gold text-obsidian font-mono text-xs font-semibold transition">Days 1–30</button>
+              <button onclick="selectPilotDay(60)" id="pilot-btn-60" class="px-3 py-1 rounded-lg border border-gold/30 text-ivory font-mono text-xs hover:border-gold transition">Days 31–60</button>
+              <button onclick="selectPilotDay(90)" id="pilot-btn-90" class="px-3 py-1 rounded-lg border border-gold/30 text-ivory font-mono text-xs hover:border-gold transition">Days 61–90</button>
+            </div>
+          </div>
+          <div id="pilot-day-content" class="p-4 rounded-xl bg-charcoal border border-gold/20 text-sm text-ivory leading-relaxed">
+            <strong class="text-gold-light font-mono">DAYS 1–30 (INSTALLATION &amp; VIP UNVEILING):</strong> Delivery of numbered showcase pieces under full consignment insurance, bespoke vitrine installation, sales associate ergonomic training (demonstrating the 6 o'clock bayonet quick-release), and invite-only preview for top 25 VIC clients.
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-3">
+        <span>90-Day Zero-Liability Retail Pilot</span>
+        <span class="font-mono text-gold">11 / 12</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 12: CAPITAL ALLOCATION & NEXT STEPS
+    ====================================================================== -->
+    <section class="slide-panel flex-col justify-between min-h-[74vh] rounded-2xl border border-gold/25 bg-charcoal/70 backdrop-blur-sm p-6 sm:p-12 shadow-2xl" data-slide="11" data-title="Capital Allocation & Next Steps">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-4">
+        <span class="font-mono text-xs tracking-[0.25em] text-gold uppercase">Slide 12 / 12 — Capital Allocation &amp; Next Steps</span>
+        <span class="font-mono text-xs text-ivory-muted">Seed Use of Funds &amp; Execution Roadmap</span>
+      </div>
+
+      <div class="my-auto py-6 space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">
+            Seed Use of Funds &amp; <span class="text-gold italic font-normal">Execution Roadmap</span>
+          </h2>
+          <p class="text-sm sm:text-base text-ivory-muted mt-2 max-w-3xl">
+            Targeted seed capital transitions validated CAD and kinematic prototypes into master tooling and the inaugural numbered collector run of 25 timepieces.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left SVG Donut Chart -->
+          <div class="lg:col-span-5 rounded-2xl border border-gold/30 bg-obsidian/90 p-6 flex flex-col items-center justify-center">
+            <svg viewBox="0 0 220 220" class="w-48 h-48 sm:w-56 sm:h-56">
+              <!-- Background Ring -->
+              <circle cx="110" cy="110" r="80" fill="none" stroke="#18161D" stroke-width="26" />
+              <!-- 40% Precision Master Tooling (Circumference = 2 * pi * 80 = 502.65; 40% = 201.06) -->
+              <circle cx="110" cy="110" r="80" fill="none" stroke="#D4AF37" stroke-width="26"
+                stroke-dasharray="201.06 502.65" stroke-dashoffset="0" transform="rotate(-90 110 110)" />
+              <!-- 35% Inaugural Production Run (35% = 175.93) -->
+              <circle cx="110" cy="110" r="80" fill="none" stroke="#E6C775" stroke-width="26"
+                stroke-dasharray="175.93 502.65" stroke-dashoffset="-201.06" transform="rotate(-90 110 110)" />
+              <!-- 25% Salon Showcase & IP Filing (25% = 125.66) -->
+              <circle cx="110" cy="110" r="80" fill="none" stroke="#8F7524" stroke-width="26"
+                stroke-dasharray="125.66 502.65" stroke-dashoffset="-376.99" transform="rotate(-90 110 110)" />
+
+              <text x="110" y="105" text-anchor="middle" fill="#F5F2EB" font-family="Cormorant Garamond" font-size="22" font-weight="600">100%</text>
+              <text x="110" y="124" text-anchor="middle" fill="#D4AF37" font-family="JetBrains Mono" font-size="9">SEED ALLOCATION</text>
+            </svg>
+            <div class="text-xs font-mono text-ivory-muted mt-2 text-center">
+              Inaugural Series: <span class="text-gold-light font-semibold">25 Numbered Timepieces</span>
+            </div>
+          </div>
+
+          <!-- Right Allocation Breakdown -->
+          <div class="lg:col-span-7 space-y-3.5">
+            <div class="p-4 rounded-xl border border-gold/35 bg-obsidian/85">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-serif text-xl text-ivory font-semibold">Precision Master Tooling</span>
+                <span class="font-mono text-lg text-gold font-bold">40%</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ivory-muted">
+                CNC/casting master dies for the <strong class="text-ivory">≤ 6.20 mm ultra-slim case</strong>, 6 o'clock bayonet lockup, and twin micro-ball safety detents.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-gold/25 bg-obsidian/85">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-serif text-xl text-ivory font-semibold">Inaugural Numbered Production Run</span>
+                <span class="font-mono text-lg text-gold-light font-bold">35%</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ivory-muted">
+                First limited series of <strong class="text-ivory">25 numbered pieces</strong> across Atelier (925 Silver) and Haute Joaillerie (18k Gold &amp; Polki) tiers.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-gold/20 bg-obsidian/85">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-serif text-xl text-ivory font-semibold">Salon Showcase &amp; IP Filing</span>
+                <span class="font-mono text-lg text-gold-dim font-bold">25%</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ivory-muted">
+                Design patents, <strong class="text-ivory">BIS-HUID certification workflows</strong>, and private trunk-show launch across Mumbai, New Delhi, and Hyderabad.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Call-to-Action Footer -->
+        <div class="p-4 sm:p-5 rounded-2xl border border-gold/40 bg-gold/10 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-mono text-gold uppercase">Founder &amp; Horological Designer</div>
+            <div class="font-serif text-xl sm:text-2xl text-ivory font-semibold">Vaibhav Choure Patil</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://helponefoundation24.myportfolio.com/work" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian border border-gold/50 hover:border-gold text-gold-light font-mono text-xs transition flex items-center gap-2">
+              <span>View Full Design Portfolio</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+            <button onclick="downloadInteractiveHTML()" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-mono text-xs font-bold transition shadow-lg shadow-gold/20">
+              Download Deck (.HTML)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-ivory-faint border-t border-white/5 pt-3">
+        <span>Seed Allocation &amp; Partner Inquiries</span>
+        <span class="font-mono text-gold">12 / 12</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM SLIDE NAVIGATION BAR -->
+  <footer id="bottom-nav" class="sticky bottom-0 z-30 bg-obsidian/95 backdrop-blur-md border-t border-gold/20 px-4 sm:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <button id="prev-btn" onclick="prevSlide()" class="px-4 py-2 rounded-xl border border-gold/30 bg-charcoal hover:border-gold disabled:opacity-35 disabled:pointer-events-none text-xs sm:text-sm font-medium text-ivory transition flex items-center gap-2">
+        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Previous</span>
+      </button>
+
+      <!-- Interactive Slide Dots -->
+      <div id="slide-dots" class="hidden md:flex items-center gap-2"></div>
+
+      <div class="md:hidden font-mono text-xs text-gold">
+        Slide <span id="footer-slide-num">01</span> / 12
+      </div>
+
+      <button id="next-btn" onclick="nextSlide()" class="px-4 py-2 rounded-xl bg-gold/15 border border-gold/50 hover:bg-gold hover:text-obsidian disabled:opacity-35 disabled:pointer-events-none text-xs sm:text-sm font-medium text-gold-light transition flex items-center gap-2">
+        <span>Next Slide</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- TABLE OF CONTENTS / SLIDE INDEX MODAL -->
+  <div id="toc-modal" class="fixed inset-0 z-50 hidden bg-obsidian/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl rounded-2xl border border-gold/40 bg-charcoal p-6 sm:p-8 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-gold/20 pb-4 mb-5">
+        <div>
+          <span class="font-mono text-xs text-gold uppercase tracking-widest">Executive Pitch Deck</span>
+          <h3 class="font-serif text-2xl sm:text-3xl text-ivory font-semibold">12-Slide Table of Contents</h3>
+        </div>
+        <button onclick="toggleTOC(false)" class="w-9 h-9 rounded-full border border-white/15 hover:border-gold flex items-center justify-center text-ivory-muted hover:text-ivory">
+          ✕
+        </button>
+      </div>
+
+      <div id="toc-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="fixed bottom-16 right-6 z-50 hidden px-4 py-3 rounded-xl border border-gold bg-charcoal text-ivory text-xs font-mono shadow-2xl">
+    Downloaded Anatomical-Haathphool-Pitch-Deck.html
+  </div>
+
+  <!-- INTERACTIVE DECK LOGIC -->
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide-panel'));
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+    let isScrollMode = false;
+
+    // Initialize Navigation Dots & TOC
+    function initDeckUI() {
+      const dotsContainer = document.getElementById('slide-dots');
+      const tocGrid = document.getElementById('toc-grid');
+      dotsContainer.innerHTML = '';
+      tocGrid.innerHTML = '';
+
+      slides.forEach((slide, idx) => {
+        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+        const numStr = String(idx + 1).padStart(2, '0');
+
+        // Bottom Dot
+        const dot = document.createElement('button');
+        dot.className = `h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-7 bg-gold' : 'w-2 bg-white/20 hover:bg-gold/60'}`;
+        dot.title = `${numStr}. ${title}`;
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+
+        // TOC Item
+        const tocBtn = document.createElement('button');
+        tocBtn.className = 'text-left p-3.5 rounded-xl border border-white/10 bg-obsidian/70 hover:border-gold hover:bg-gold/10 transition flex items-center gap-3';
+        tocBtn.innerHTML = `
+          <span class="font-mono text-xs text-gold font-bold px-2 py-1 rounded bg-charcoal border border-gold/25">${numStr}</span>
+          <span class="text-sm text-ivory font-medium">${title}</span>
+        `;
+        tocBtn.onclick = () => {
+          toggleTOC(false);
+          goToSlide(idx);
+        };
+        tocGrid.appendChild(tocBtn);
+      });
+
+      updateSlideUI();
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+
+      if (isScrollMode) {
+        slides[currentSlide].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        slides.forEach((s, i) => {
+          s.classList.toggle('active-slide', i === currentSlide);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      updateSlideUI();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    function updateSlideUI() {
+      const numStr = String(currentSlide + 1).padStart(2, '0');
+      document.getElementById('header-slide-num').textContent = numStr;
+      document.getElementById('footer-slide-num').textContent = numStr;
+      document.getElementById('top-progress-bar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+      document.getElementById('prev-btn').disabled = currentSlide === 0 && !isScrollMode;
+      document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1 && !isScrollMode;
+
+      const dots = document.getElementById('slide-dots').children;
+      Array.from(dots).forEach((dot, idx) => {
+        dot.className = `h-2 rounded-full transition-all duration-300 ${idx === currentSlide ? 'w-7 bg-gold' : 'w-2 bg-white/20 hover:bg-gold/60'}`;
+      });
+    }
+
+    // Toggle Presentation vs Scroll Overview Mode
+    function toggleViewMode() {
+      isScrollMode = !isScrollMode;
+      const body = document.body;
+      const label = document.getElementById('view-mode-label');
+      const bottomNav = document.getElementById('bottom-nav');
+
+      if (isScrollMode) {
+        body.classList.remove('mode-presentation');
+        body.classList.add('mode-scroll');
+        label.textContent = 'Slide Mode';
+        bottomNav.classList.add('hidden');
+      } else {
+        body.classList.remove('mode-scroll');
+        body.classList.add('mode-presentation');
+        label.textContent = 'Scroll Overview';
+        bottomNav.classList.remove('hidden');
+        goToSlide(currentSlide);
+      }
+    }
+
+    // Toggle Table of Contents Modal
+    function toggleTOC(show) {
+      const modal = document.getElementById('toc-modal');
+      modal.classList.toggle('hidden', !show);
+    }
+
+    // Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleTOC(false);
+      if (isScrollMode) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    });
+
+    // Touch Swipe Navigation for Mobile/Tablet
+    let touchStartX = 0;
+    let touchEndX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (isScrollMode) return;
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // SLIDE 02: INTERACTIVE QUADRANT MATRIX
+    // =========================================================================
+    const quadrantDetails = [
+      '<strong class="text-gold">Traditional Haathphool (High Craft • Static Form):</strong> Rich cultural heritage and ceremonial prestige, yet mechanically static with zero horological complication or modular detachability.',
+      '<strong class="text-gold">Anatomical Dorsal Horology (Category Ownership):</strong> Captures the unoccupied apex of the luxury matrix by uniting a Swiss/precision ultra-slim cocktail watch with an articulated dorsal hand chassis—creating a proprietary silhouette with zero direct competitors.',
+      '<strong class="text-gold">Fashion Hand Chains (Low Craft • Static Form):</strong> Uncalibrated chains that pull across the metacarpals during fist closure, causing tendon discomfort and snagging hazards.',
+      '<strong class="text-gold">Traditional Wrist Horology (High Precision • Saturated):</strong> Hyper-competitive wrist-bound market competing on incremental dial colors, lug tweaks, and strap swaps.'
+    ];
+
+    function selectQuadrant(idx) {
+      document.querySelectorAll('.quad-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.add('border-2', 'border-gold', 'bg-gold/15');
+          btn.classList.remove('border', 'border-white/15', 'bg-charcoal/80');
+        } else {
+          btn.classList.remove('border-2', 'border-gold', 'bg-gold/15');
+          btn.classList.add('border', 'border-white/15', 'bg-charcoal/80');
+        }
+      });
+      document.getElementById('quadrant-detail').innerHTML = quadrantDetails[idx];
+    }
+
+    // =========================================================================
+    // SLIDE 03: PRODUCT HOTSPOT INSPECTOR
+    // =========================================================================
+    const productHotspots = [
+      {
+        tag: 'ARCHITECTURE SPEC • 01',
+        title: 'Tri-Part Anatomical Harmony',
+        desc: 'Unites an ultra-slim cocktail watch (Max Z ≤ 6.20 mm), an inverted-cascade filigree dorsal web, and a matching emerald-and-marquise cocktail ring into one cohesive kinetic instrument.',
+        s1Label: 'PRIMARY MOTIF',
+        s1Val: 'Emerald & Marquise',
+        s2Label: 'DORSAL WEAVE',
+        s2Val: 'Filigree Lattice'
+      },
+      {
+        tag: 'MÉTIERS D’ART SPEC • 02',
+        title: 'Ancestral Indian Jewelry Craft',
+        desc: 'Integrates heritage silver and 18k/22k gold filigree latticework, uncut Polki diamonds, Kundan settings, natural pearls, and hand-fired pastel enamel inside a precision horological chassis.',
+        s1Label: 'HERITAGE CRAFTS',
+        s1Val: 'Kundan, Polki & Enamel',
+        s2Label: 'PRECIOUS METALS',
+        s2Val: '18k/22k Gold & 925 Silver'
+      },
+      {
+        tag: 'PROVENANCE SPEC • 03',
+        title: 'Generational Heirloom Longevity',
+        desc: 'Engineered to transcend single-day ceremonial wear—serving as a showstopping bridal trousseau centerpiece and converting effortlessly into a standalone cocktail watch for decades of daily or evening wear.',
+        s1Label: 'WEARABILITY',
+        s1Val: 'Bridal to Red Carpet',
+        s2Label: 'LONGEVITY',
+        s2Val: 'Multi-Generational'
+      }
+    ];
+
+    function selectProductHotspot(idx) {
+      document.querySelectorAll('.prod-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'prod-btn w-full text-left p-4 rounded-xl border border-gold bg-gold/10 transition';
+        } else {
+          btn.className = 'prod-btn w-full text-left p-4 rounded-xl border border-white/10 bg-obsidian/60 hover:border-gold/40 transition';
+        }
+      });
+      const item = productHotspots[idx];
+      document.getElementById('prod-inspector-tag').textContent = item.tag;
+      document.getElementById('prod-inspector-title').textContent = item.title;
+      document.getElementById('prod-inspector-desc').textContent = item.desc;
+      document.getElementById('prod-inspector-specs').innerHTML = `
+        <div class="p-2.5 rounded-lg bg-charcoal border border-white/5">
+          <span class="text-ivory-faint block text-[10px]">${item.s1Label}</span>
+          <span class="text-gold-light">${item.s1Val}</span>
+        </div>
+        <div class="p-2.5 rounded-lg bg-charcoal border border-white/5">
+          <span class="text-ivory-faint block text-[10px]">${item.s2Label}</span>
+          <span class="text-gold-light">${item.s2Val}</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SLIDE 04: BIOMECHANICAL & DUAL-MODE SIMULATOR
+    // =========================================================================
+    let currentWatchMode = 'harness';
+
+    function updateBiomechanics() {
+      const flexion = parseInt(document.getElementById('flexion-slider').value, 10);
+      const shear = parseInt(document.getElementById('shear-slider').value, 10);
+
+      // Update labels
+      let flexState = 'Flat Rest';
+      if (flexion > 65) flexState = 'Full Fist Closure';
+      else if (flexion > 25) flexState = 'Natural Hand Arch';
+      document.getElementById('flexion-val').textContent = `${flexion}° (${flexState})`;
+
+      // Catenary slack calculation (starts at 8.0 mm at 0 deg, smoothly extends to 0.5 mm reserve at 90 deg)
+      const remainingSlack = Math.max(0.4, (8.0 - (flexion / 90) * 7.4)).toFixed(1);
+      document.getElementById('metric-slack').textContent = `${remainingSlack} mm Reserve (Zero Tendon Pull)`;
+
+      // Shear Detent evaluation (18-22 N release threshold)
+      const isReleased = shear >= 18;
+      const shearEl = document.getElementById('shear-val');
+      const detentMetric = document.getElementById('metric-detent');
+      const detentJoint = document.getElementById('svg-detent-joint');
+      const ringGroup = document.getElementById('svg-ring-group');
+
+      if (isReleased) {
+        shearEl.textContent = `${shear} N (DETENT RELEASED)`;
+        shearEl.className = 'text-amber-400 font-semibold';
+        detentMetric.textContent = `Safely Decoupled at ${shear} N — Finger Trauma Prevented`;
+        detentMetric.className = 'font-mono text-sm text-amber-400 font-semibold';
+        detentJoint.setAttribute('fill', '#F59E0B');
+        ringGroup.setAttribute('transform', 'translate(18, -10) rotate(12 215 75)');
+      } else {
+        shearEl.textContent = `${shear} N (Locked)`;
+        shearEl.className = 'text-emerald-400 font-semibold';
+        detentMetric.textContent = `Engaged — Normal Wear (< 18 N Threshold)`;
+        detentMetric.className = 'font-mono text-sm text-emerald-400 font-semibold';
+        detentJoint.setAttribute('fill', '#10B981');
+        ringGroup.setAttribute('transform', 'translate(0, 0)');
+      }
+
+      // Update SVG Catenary Curve based on Flexion
+      const curveSag = 96 - (flexion / 90) * 21; // 96 at rest -> 75 taut-compliant at 90 deg
+      const catenaryPath = document.getElementById('svg-catenary-path');
+      if (currentWatchMode === 'harness') {
+        catenaryPath.setAttribute('d', `M 68 75 Q 125 ${curveSag}, 182 75`);
+        catenaryPath.setAttribute('opacity', '1');
+      }
+
+      document.getElementById('svg-status-label').textContent =
+        currentWatchMode === 'harness'
+          ? `SLACK RESERVE: ${remainingSlack} mm • TENSION: 0.0 N`
+          : `STANDALONE HALO COCKTAIL WATCH MODE`;
+    }
+
+    function setWatchMode(mode) {
+      currentWatchMode = mode;
+      const harnessBtn = document.getElementById('mode-harness-btn');
+      const cocktailBtn = document.getElementById('mode-cocktail-btn');
+      const catenaryPath = document.getElementById('svg-catenary-path');
+      const nodes = ['node-r4', 'node-r3', 'node-r2', 'node-r1', 'svg-detent-joint', 'svg-ring-group'];
+
+      if (mode === 'harness') {
+        harnessBtn.className = 'px-3 py-2 rounded-lg text-xs font-mono font-semibold bg-gold text-obsidian transition';
+        cocktailBtn.className = 'px-3 py-2 rounded-lg text-xs font-mono font-medium border border-gold/40 text-ivory hover:border-gold transition';
+        catenaryPath.style.display = 'block';
+        nodes.forEach((id) => (document.getElementById(id).style.opacity = '1'));
+        document.getElementById('metric-mode').textContent = 'Full Bridal / Gala Dorsal Harness';
+        document.getElementById('svg-sub-label').textContent = 'INVERTED CASCADE (4→3→2→1) ACTIVE';
+      } else {
+        cocktailBtn.className = 'px-3 py-2 rounded-lg text-xs font-mono font-semibold bg-gold text-obsidian transition';
+        harnessBtn.className = 'px-3 py-2 rounded-lg text-xs font-mono font-medium border border-gold/40 text-ivory hover:border-gold transition';
+        catenaryPath.style.display = 'none';
+        nodes.forEach((id) => (document.getElementById(id).style.opacity = '0.12'));
+        document.getElementById('metric-mode').textContent = 'Standalone Halo-Bezel Cocktail Watch';
+        document.getElementById('svg-sub-label').textContent = '6 O’CLOCK BAYONET RELEASED';
+      }
+      updateBiomechanics();
+    }
+
+    // =========================================================================
+    // SLIDE 06: DECOUPLE MODULE ANIMATION
+    // =========================================================================
+    let isDecoupled = false;
+    function toggleDecouple() {
+      isDecoupled = !isDecoupled;
+      const btn = document.getElementById('decouple-toggle-btn');
+      const modA = document.getElementById('module-jewelry');
+      const modB = document.getElementById('module-movement');
+      const bridgeStatus = document.getElementById('bridge-status');
+      const caption = document.getElementById('decouple-caption');
+
+      if (isDecoupled) {
+        btn.textContent = 'Re-Lock Modules';
+        modA.style.transform = 'translateX(-12px)';
+        modB.style.transform = 'translateX(12px)';
+        bridgeStatus.textContent = 'RELEASED';
+        bridgeStatus.className = 'text-[10px] text-amber-400 mt-1';
+        caption.innerHTML = '<strong class="text-gold-light">Modules Separated:</strong> Precious-metal filigree goes directly to BIS-HUID hallmarking while the horological caliber is serviced independently—zero ultrasonic or heat exposure to Kundan/Polki/Enamel.';
+      } else {
+        btn.textContent = 'Decouple Modules';
+        modA.style.transform = 'translateX(0)';
+        modB.style.transform = 'translateX(0)';
+        bridgeStatus.textContent = 'LOCKED';
+        bridgeStatus.className = 'text-[10px] text-emerald-400 mt-1';
+        caption.innerHTML = 'Click <strong class="text-gold">"Decouple Modules"</strong> to simulate separating the precious-metal filigree assembly for BIS-HUID assaying or watchmaker movement servicing.';
+      }
+    }
+
+    // =========================================================================
+    // SLIDE 09: EDITION TIER ECONOMICS SELECTOR
+    // =========================================================================
+    function selectEditionTier(tier) {
+      const atelierCard = document.getElementById('tier-card-atelier');
+      const hauteCard = document.getElementById('tier-card-haute');
+
+      if (tier === 'atelier') {
+        atelierCard.className = 'cursor-pointer rounded-2xl border-2 border-gold bg-obsidian/90 p-5 flex flex-col justify-between transition';
+        hauteCard.className = 'cursor-pointer rounded-2xl border border-white/15 bg-obsidian/70 hover:border-gold/50 p-5 flex flex-col justify-between transition';
+        document.getElementById('tier-detail-header').textContent = 'ATELIER EDITION ECONOMICS';
+        document.getElementById('tier-detail-desc').textContent =
+          '925 Silver Filigree with hand-applied pastel enamel and freshwater pearls. Positioned as the accessible luxury entry driving collector acquisition and trunk-show velocity.';
+        document.getElementById('tier-margin-pct').textContent = '70%';
+        document.getElementById('tier-margin-bar').style.width = '70%';
+      } else {
+        hauteCard.className = 'cursor-pointer rounded-2xl border-2 border-gold bg-obsidian/90 p-5 flex flex-col justify-between transition';
+        atelierCard.className = 'cursor-pointer rounded-2xl border border-white/15 bg-obsidian/70 hover:border-gold/50 p-5 flex flex-col justify-between transition';
+        document.getElementById('tier-detail-header').textContent = 'HAUTE JOAILLERIE EDITION ECONOMICS';
+        document.getElementById('tier-detail-desc').textContent =
+          '18k Gold chassis set with uncut Polki diamonds, Zambian emeralds, and Swiss quartz/mechanical caliber. Commands collector-tier pricing with up to 75% gross margin.';
+        document.getElementById('tier-margin-pct').textContent = '75%';
+        document.getElementById('tier-margin-bar').style.width = '75%';
+      }
+    }
+
+    // =========================================================================
+    // SLIDE 11: 90-DAY PILOT TIMELINE SELECTOR
+    // =========================================================================
+    const pilotDescriptions = {
+      30: '<strong class="text-gold-light font-mono">DAYS 1–30 (INSTALLATION & VIP UNVEILING):</strong> Delivery of numbered showcase pieces under zero-liability consignment, bespoke vitrine installation, sales associate ergonomic training (demonstrating the 6 o’clock bayonet quick-release), and invite-only preview for top 25 VIC clients.',
+      60: '<strong class="text-gold-light font-mono">DAYS 31–60 (STYLIST & BRIDAL SALON ACTIVATION):</strong> Private styling appointments with celebrity stylists and HNW bridal families; tracking appointment conversion rates and bespoke gem/metal customization requests.',
+      90: '<strong class="text-gold-light font-mono">DAYS 61–90 (SELL-THROUGH REVIEW & PARTNERSHIP SCALING):</strong> Evaluation of sell-through velocity, press/PR impressions generated, and transition from consignment pilot to standing flagship allocation.'
+    };
+
+    function selectPilotDay(day) {
+      [30, 60, 90].forEach((d) => {
+        const btn = document.getElementById(`pilot-btn-${d}`);
+        if (d === day) {
+          btn.className = 'px-3 py-1 rounded-lg bg-gold text-obsidian font-mono text-xs font-semibold transition';
+        } else {
+          btn.className = 'px-3 py-1 rounded-lg border border-gold/30 text-ivory font-mono text-xs hover:border-gold transition';
+        }
+      });
+      document.getElementById('pilot-day-content').innerHTML = pilotDescriptions[day];
+    }
+
+    // =========================================================================
+    // DOWNLOAD & PRINT FUNCTIONS
+    // =========================================================================
+    function downloadInteractiveHTML() {
+      try {
+        const doctype = '<!DOCTYPE html>\n';
+        const htmlContent = doctype + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Anatomical-Haathphool-Pitch-Deck.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        const toast = document.getElementById('toast-notification');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3500);
+      } catch (err) {
+        console.error('Download failed:', err);
+      }
+    }
+
+    function printDeck() {
+      window.print();
+    }
+
+    // Boot UI on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initDeckUI();
+      updateBiomechanics();
+    });
+  </script>
+</body>
+</html>
